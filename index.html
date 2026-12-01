@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#284537">
+  <meta name="theme-color" content="#090D0B">
   <meta name="description" content="Nexus Labs is a Kenya-based team building websites and apps with M-Pesa payments, helpful AI, customer growth, and safer online operations.">
-  <title>Nexus Labs — Better digital tools, built together</title>
+  <title>Nexus Labs — Digital systems with a signal</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icon-192.png">
@@ -876,13 +876,8 @@
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow hero-kicker"><span class="live-dot"></span> Nairobi-made · ready for everywhere</div>
-          <div class="audience-switch" role="group" aria-label="Choose your audience">
-            <button type="button" class="active" data-audience="kenya">Businesses in Kenya</button>
-            <button type="button" data-audience="global">Founders &amp; teams worldwide</button>
-          </div>
           <h1 id="heroHeadline">Make the next<br><em>step easier.</em></h1>
-          <p class="hero-description" id="heroDescription">We build practical websites, apps and payment flows for Kenyan businesses—designed around how customers already browse, ask questions and pay.</p>
+          <p class="hero-description" id="heroDescription">We build practical websites, apps and payment flows—designed around how customers browse, get answers, and pay.</p>
           <div class="hero-actions">
             <a class="btn btn-green" href="#brief">Tell us what you need <span class="arrow">↗</span></a>
             <a class="btn btn-outline" href="https://wa.me/254700357895" target="_blank" rel="noopener">Chat with our team <span class="arrow">↗</span></a>
@@ -1423,29 +1418,6 @@
     document.getElementById("projectModalClose").addEventListener("click", closeProjectModal);
     projectModal.addEventListener("click", event => { if (event.target === projectModal) closeProjectModal(); });
     renderIndex();
-
-    const audiences = {
-      kenya: {
-        headline: "Make the next<br><em>step easier.</em>",
-        description: "We build practical websites, apps and payment flows for Kenyan businesses—designed around how customers already browse, ask questions and pay.",
-        proof: [["Made for M-Pesa", "Payment flows for local customers"], ["Built to fit", "Start with the work you need done"], ["Ready to grow", "Improve as your needs change"]]
-      },
-      global: {
-        headline: "From idea<br><em>to in use.</em>",
-        description: "We help founders and teams shape a useful first version, build around real people, and keep improving as they learn.",
-        proof: [["A useful first version", "Start small and learn from users"], ["AI with a purpose", "Automate work that repeats"], ["Safer systems", "Protect access and customer data"]]
-      }
-    };
-    document.querySelectorAll(".audience-switch button").forEach(button => button.addEventListener("click", () => {
-      document.querySelectorAll(".audience-switch button").forEach(item => item.classList.toggle("active", item === button));
-      const content = audiences[button.dataset.audience];
-      document.getElementById("heroHeadline").innerHTML = content.headline;
-      document.getElementById("heroDescription").textContent = content.description;
-      content.proof.forEach((item, i) => {
-        document.getElementById(`proof${["One","Two","Three"][i]}`).textContent = item[0];
-        document.getElementById(`proof${["One","Two","Three"][i]}Text`).textContent = item[1];
-      });
-    }));
 
     const waTrigger = document.getElementById("whatsappTrigger");
     const waMenu = document.getElementById("whatsappMenu");
