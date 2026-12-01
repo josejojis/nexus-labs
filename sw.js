@@ -1,4 +1,4 @@
-const CACHE_NAME = "nexus-labs-shell-v5";
+const CACHE_NAME = "nexus-labs-shell-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
