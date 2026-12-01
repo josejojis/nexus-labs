@@ -1,0 +1,46 @@
+{
+  "id": "./index.html",
+  "name": "Nexus Labs — Better digital tools",
+  "short_name": "Nexus Labs",
+  "description": "A Kenya-based digital studio for useful websites, apps, AI tools, growth, and online safety.",
+  "start_url": "./index.html#top",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#F5F2EA",
+  "theme_color": "#284537",
+  "categories": ["business", "productivity", "design"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Explore our work",
+      "short_name": "Our work",
+      "url": "./index.html#work"
+    },
+    {
+      "name": "Start a project brief",
+      "short_name": "Start a brief",
+      "url": "./index.html#brief"
+    }
+  ]
+}

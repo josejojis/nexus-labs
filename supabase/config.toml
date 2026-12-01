@@ -1,0 +1,5 @@
+[functions.whatsapp-verification]
+verify_jwt = true
+
+[functions.manage-team-member]
+verify_jwt = true
