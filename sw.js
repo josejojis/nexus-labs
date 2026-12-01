@@ -1,10 +1,16 @@
-const CACHE_NAME = "nexus-labs-shell-v6";
+const CACHE_NAME = "nexus-labs-shell-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./whatsapp-payments.html",
+  "./paypal-payments.html",
+  "./whatsapp-authentication.html",
+  "./whatsapp-marketing.html",
   "./auth.js",
   "./auth-config.js",
   "./design.css",
+  "./demo.css",
+  "./demo.js",
   "./pwa.js",
   "./manifest.webmanifest",
   "./icon.svg",

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090D0B">
+  <meta name="description" content="Build and preview a consent-aware WhatsApp campaign for sample contacts. No messages are sent.">
+  <title>WhatsApp Campaign Demo — Nexus Labs</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body data-demo="whatsapp-marketing">
+  <header class="demo-header">
+    <div class="demo-wrap demo-header-inner">
+      <a class="demo-brand" href="./index.html#top" aria-label="Nexus Labs home"><span class="demo-brand-mark">N</span><span>Nexus Labs<small>INTERACTIVE STUDIO</small></span></a>
+      <nav class="demo-nav" aria-label="Interactive demos">
+        <a href="./whatsapp-payments.html">WhatsApp order</a>
+        <a href="./paypal-payments.html">PayPal checkout</a>
+        <a href="./whatsapp-authentication.html">Sign-in code</a>
+        <a href="./whatsapp-marketing.html" aria-current="page">Campaign builder</a>
+      </nav>
+      <div class="demo-header-actions"><button class="demo-install" id="installAppButton" type="button" hidden>Install app</button><a class="demo-home-link" href="./index.html#demos">Main site <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+  <main class="demo-wrap demo-main">
+    <section class="demo-intro">
+      <p class="demo-eyebrow"><span>04</span> CUSTOMER UPDATES · WHATSAPP</p>
+      <h1>Send useful updates, with permission.</h1>
+      <p>Draft a short customer update, check how it reads, and see what a consent-aware campaign report could look like.</p>
+      <aside class="demo-notice"><strong>Privacy first:</strong> this page uses no contact list and sends no messages. A real campaign should use opted-in customers, approved templates where required, and a clear way to stop future updates.</aside>
+    </section>
+    <section class="demo-layout" aria-label="WhatsApp marketing simulation">
+      <form class="demo-panel demo-form" id="campaignForm">
+        <div class="demo-panel-heading"><span class="demo-step">BUILD A SAMPLE CAMPAIGN</span><h2>Write your update</h2></div>
+        <label class="demo-field" for="campaignGoal">What is this update about?
+          <select id="campaignGoal" name="goal">
+            <option>New product or service</option>
+            <option>Appointment reminder</option>
+            <option>Order or delivery update</option>
+            <option>Helpful tip for customers</option>
+          </select>
+        </label>
+        <label class="demo-field" for="campaignMessage">Message preview <span class="demo-field-hint">Use {{first_name}} for a sample name</span>
+          <textarea id="campaignMessage" name="message" rows="5" maxlength="280">Hi {{first_name}}, our new seasonal offers are ready. Reply here if you'd like the details. Reply STOP to opt out.</textarea>
+        </label>
+        <div class="demo-character-count"><span>Sample message length</span><output id="campaignCount" for="campaignMessage">0 / 280</output></div>
+        <label class="demo-consent"><input id="campaignConsent" type="checkbox" required><span>I understand this runs only as a local simulation, and real campaigns should go only to people who agreed to receive updates.</span></label>
+        <button class="demo-button demo-button-primary" id="campaignSend" type="submit" disabled>Simulate campaign <span aria-hidden="true">↗</span></button>
+        <p class="demo-status" id="campaignStatus" role="status" aria-live="polite">Review the message and confirm to run a sample report.</p>
+      </form>
+      <section class="demo-panel demo-preview" aria-labelledby="campaignPreviewTitle">
+        <div class="demo-panel-heading"><span class="demo-step">PREVIEW · MOCK CONTACT</span><h2 id="campaignPreviewTitle">A message that feels human</h2></div>
+        <div class="campaign-type-preview"><span>CAMPAIGN TYPE</span><strong id="campaignGoalPreview">New product or service</strong></div>
+        <div class="campaign-phone">
+          <div class="chat-top"><span class="chat-avatar">N</span><span><strong>Nexus Sample Store</strong><small>Business account · preview</small></span><span class="chat-safe">DEMO</span></div>
+          <p class="campaign-bubble" id="campaignPreview">Hi Amina, our new seasonal offers are ready. Reply here if you'd like the details. Reply STOP to opt out.</p>
+          <small class="campaign-optout">Sample contact · message not sent</small>
+        </div>
+        <div class="campaign-results" id="campaignResults" hidden>
+          <span class="demo-step">SIMULATED REPORT · MOCK AUDIENCE</span>
+          <div class="campaign-stat-grid"><div><strong id="campaignQueued">7</strong><small>Would be queued</small></div><div><strong id="campaignSkipped">1</strong><small>Skipped</small></div><div><strong>0</strong><small>Messages sent</small></div></div>
+          <p>These are sample counts only. No campaign was created and no customer was contacted.</p>
+        </div>
+        <p class="demo-caption">Keep updates relevant, identify your business, and make opt-out simple.</p>
+      </section>
+    </section>
+    <p class="demo-back-link"><a href="./index.html#demos">← Back to all demos</a><a href="./index.html#brief">Talk with our team ↗</a></p>
+  </main>
+  <script src="./demo.js" defer></script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

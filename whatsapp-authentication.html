@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090D0B">
+  <meta name="description" content="Try a simulated WhatsApp sign-in code flow. The sample code appears on screen and no message is sent.">
+  <title>WhatsApp Sign-in Demo — Nexus Labs</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body data-demo="whatsapp-authentication">
+  <header class="demo-header">
+    <div class="demo-wrap demo-header-inner">
+      <a class="demo-brand" href="./index.html#top" aria-label="Nexus Labs home"><span class="demo-brand-mark">N</span><span>Nexus Labs<small>INTERACTIVE STUDIO</small></span></a>
+      <nav class="demo-nav" aria-label="Interactive demos">
+        <a href="./whatsapp-payments.html">WhatsApp order</a>
+        <a href="./paypal-payments.html">PayPal checkout</a>
+        <a href="./whatsapp-authentication.html" aria-current="page">Sign-in code</a>
+        <a href="./whatsapp-marketing.html">Campaign builder</a>
+      </nav>
+      <div class="demo-header-actions"><button class="demo-install" id="installAppButton" type="button" hidden>Install app</button><a class="demo-home-link" href="./index.html#demos">Main site <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+  <main class="demo-wrap demo-main">
+    <section class="demo-intro">
+      <p class="demo-eyebrow"><span>03</span> ACCOUNT ACCESS · WHATSAPP</p>
+      <h1>Sign in with a code, not another password.</h1>
+      <p>See how a short verification step can help confirm someone has access to a phone number before they continue.</p>
+      <aside class="demo-notice"><strong>Demo only:</strong> no WhatsApp message is sent. The sample code is shown on this page so you can test the flow. A real sign-in needs server-side code delivery, expiry, and abuse protection.</aside>
+    </section>
+    <section class="demo-layout" aria-label="WhatsApp sign-in simulation">
+      <div class="demo-panel demo-form">
+        <div class="demo-panel-heading"><span class="demo-step">TWO-STEP SAMPLE FLOW</span><h2>Verify a phone number</h2></div>
+        <form id="authStartForm">
+          <label class="demo-field" for="authPhone">Phone number
+            <input id="authPhone" name="phone" type="tel" autocomplete="tel" placeholder="+254 7XX XXX XXX" minlength="8" maxlength="18" required>
+          </label>
+          <button class="demo-button demo-button-primary" type="submit">Show my demo code <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="demo-code-notice" id="authCodeNotice" hidden><span class="demo-step">YOUR LOCAL SAMPLE CODE</span><output id="authDemoCode">482913</output><small>This code exists only in this page. It was not sent anywhere.</small></div>
+        <form id="authVerifyForm" hidden>
+          <label class="demo-field" for="authCode">Enter the 6-digit code shown above
+            <input id="authCode" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" required>
+          </label>
+          <button class="demo-button demo-button-primary" type="submit">Verify sample code</button>
+        </form>
+        <p class="demo-status" id="authStatus" role="status" aria-live="polite">Enter a sample phone number to begin. Do not use a real code.</p>
+      </div>
+      <section class="demo-panel demo-preview" aria-labelledby="authPreviewTitle">
+        <div class="demo-panel-heading"><span class="demo-step">WHAT THE CUSTOMER SEES</span><h2 id="authPreviewTitle">A simple sign-in step</h2></div>
+        <ol class="auth-steps">
+          <li class="auth-step active" id="authStepOne"><span>01</span><div><strong>Enter your number</strong><small>We identify which account to check.</small></div></li>
+          <li class="auth-step" id="authStepTwo"><span>02</span><div><strong>Confirm the code</strong><small>In a real setup, a verified provider delivers it.</small></div></li>
+          <li class="auth-step" id="authStepThree"><span>03</span><div><strong>Continue securely</strong><small>Only after the server checks the code.</small></div></li>
+        </ol>
+        <div class="auth-success" id="authSuccess" hidden><span aria-hidden="true">✓</span><div><strong>Sample number verified</strong><small>Demo complete — no account was created.</small></div></div>
+      </section>
+    </section>
+    <p class="demo-back-link"><a href="./index.html#demos">← Back to all demos</a><a href="./index.html#brief">Talk with our team ↗</a></p>
+  </main>
+  <script src="./demo.js" defer></script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

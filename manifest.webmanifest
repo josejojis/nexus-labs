@@ -1,45 +1,20 @@
 {
   "id": "./index.html",
-  "name": "Nexus Labs — Digital systems with a signal",
-  "short_name": "Nexus Labs",
-  "description": "A Kenya-based digital studio for websites, apps, AI tools, growth, and online safety.",
-  "start_url": "./index.html#top",
+  "name": "Jose Tech — Practical digital systems",
+  "short_name": "Jose Tech",
+  "description": "A collaborative studio for apps, payments, automation, and online safety.",
+  "start_url": "./index.html#/home",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "background_color": "#090D0B",
   "theme_color": "#090D0B",
-  "categories": ["business", "productivity", "design"],
+  "categories": ["business", "productivity"],
   "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
-    {
-      "name": "Explore our work",
-      "short_name": "Our work",
-      "url": "./index.html#work"
-    },
-    {
-      "name": "Start a project brief",
-      "short_name": "Start a brief",
-      "url": "./index.html#brief"
-    }
+    { "name": "Explore demo lab", "short_name": "Demo lab", "url": "./index.html#/lab" },
+    { "name": "Build a project brief", "short_name": "Start a brief", "url": "./index.html#/brief" }
   ]
 }

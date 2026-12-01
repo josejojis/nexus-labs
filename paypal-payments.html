@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090D0B">
+  <meta name="description" content="Try a simulated PayPal checkout and order confirmation. No payment details or money are handled.">
+  <title>PayPal Checkout Demo — Nexus Labs</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body data-demo="paypal-payments">
+  <header class="demo-header">
+    <div class="demo-wrap demo-header-inner">
+      <a class="demo-brand" href="./index.html#top" aria-label="Nexus Labs home"><span class="demo-brand-mark">N</span><span>Nexus Labs<small>INTERACTIVE STUDIO</small></span></a>
+      <nav class="demo-nav" aria-label="Interactive demos">
+        <a href="./whatsapp-payments.html">WhatsApp order</a>
+        <a href="./paypal-payments.html" aria-current="page">PayPal checkout</a>
+        <a href="./whatsapp-authentication.html">Sign-in code</a>
+        <a href="./whatsapp-marketing.html">Campaign builder</a>
+      </nav>
+      <div class="demo-header-actions"><button class="demo-install" id="installAppButton" type="button" hidden>Install app</button><a class="demo-home-link" href="./index.html#demos">Main site <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+  <main class="demo-wrap demo-main">
+    <section class="demo-intro">
+      <p class="demo-eyebrow"><span>02</span> INTERNATIONAL CHECKOUT · PAYPAL</p>
+      <h1>A calmer checkout, from basket to receipt.</h1>
+      <p>Walk through a sample order, approve a pretend payment, and see the confirmation your own app could show.</p>
+      <aside class="demo-notice"><strong>Safe to explore:</strong> this is a visual prototype only. It is not connected to PayPal, asks for no account or card details, and cannot charge you.</aside>
+    </section>
+    <section class="demo-layout" aria-label="PayPal checkout simulation">
+      <form class="demo-panel demo-form" id="paypalForm">
+        <div class="demo-panel-heading"><span class="demo-step">SET UP A SAMPLE ORDER</span><h2>Choose a digital product</h2></div>
+        <label class="demo-field" for="paypalProduct">What would you like to buy?
+          <select id="paypalProduct" name="product">
+            <option value="18">Starter toolkit — $18.00</option>
+            <option value="49">Studio template pack — $49.00</option>
+            <option value="96">Launch workshop — $96.00</option>
+          </select>
+        </label>
+        <label class="demo-field" for="paypalQuantity">Quantity
+          <input id="paypalQuantity" name="quantity" type="number" min="1" max="5" value="1" inputmode="numeric">
+        </label>
+        <div class="demo-total"><span>Order total</span><output id="paypalTotal" for="paypalProduct paypalQuantity">$18.00</output></div>
+        <button class="demo-button demo-button-primary" type="submit">Prepare PayPal sample <span aria-hidden="true">↗</span></button>
+        <button class="demo-button demo-button-quiet" id="paypalReset" type="reset">Reset this demo</button>
+        <p class="demo-status" id="paypalStatus" role="status" aria-live="polite">Choose a sample item to begin.</p>
+      </form>
+      <section class="demo-panel demo-preview" aria-labelledby="paypalPreviewTitle">
+        <div class="demo-panel-heading"><span class="demo-step">CHECKOUT VIEW · SAMPLE</span><h2 id="paypalPreviewTitle">Review &amp; approve</h2></div>
+        <div class="checkout-card">
+          <div class="checkout-brand"><span class="paypal-wordmark">PayPal</span><span class="demo-chip">SIMULATION</span></div>
+          <div class="checkout-line"><span>Merchant</span><strong>Nexus Sample Store</strong></div>
+          <div class="checkout-line"><span>Item</span><strong id="paypalItemSummary">Starter toolkit</strong></div>
+          <div class="checkout-line"><span>Quantity</span><strong id="paypalQuantitySummary">1</strong></div>
+          <div class="checkout-total"><span>Due today</span><strong id="paypalAmountSummary">$18.00</strong></div>
+          <button class="demo-button demo-button-paypal" id="paypalApprove" type="button" hidden>Approve sample payment</button>
+          <div class="demo-receipt" id="paypalReceipt" hidden><span class="receipt-mark" aria-hidden="true">✓</span><div><strong>Payment approved in demo</strong><small id="paypalReceiptReference">SAMPLE ORDER</small></div><b>NO MONEY MOVED</b></div>
+          <p class="checkout-legal">A real checkout would be handled by PayPal’s approved flow. This preview does not request or store payment information.</p>
+        </div>
+        <p class="demo-caption">Provider branding is shown for context; this page is not an official PayPal checkout.</p>
+      </section>
+    </section>
+    <p class="demo-back-link"><a href="./index.html#demos">← Back to all demos</a><a href="./index.html#brief">Talk with our team ↗</a></p>
+  </main>
+  <script src="./demo.js" defer></script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

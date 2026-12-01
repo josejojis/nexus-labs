@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090D0B">
+  <meta name="description" content="Try a simulated WhatsApp order and M-Pesa payment handoff. No messages or payments are sent.">
+  <title>WhatsApp Order Demo — Nexus Labs</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body data-demo="whatsapp-payments">
+  <header class="demo-header">
+    <div class="demo-wrap demo-header-inner">
+      <a class="demo-brand" href="./index.html#top" aria-label="Nexus Labs home"><span class="demo-brand-mark">N</span><span>Nexus Labs<small>INTERACTIVE STUDIO</small></span></a>
+      <nav class="demo-nav" aria-label="Interactive demos">
+        <a href="./whatsapp-payments.html" aria-current="page">WhatsApp order</a>
+        <a href="./paypal-payments.html">PayPal checkout</a>
+        <a href="./whatsapp-authentication.html">Sign-in code</a>
+        <a href="./whatsapp-marketing.html">Campaign builder</a>
+      </nav>
+      <div class="demo-header-actions"><button class="demo-install" id="installAppButton" type="button" hidden>Install app</button><a class="demo-home-link" href="./index.html#demos">Main site <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+  <main class="demo-wrap demo-main">
+    <section class="demo-intro">
+      <p class="demo-eyebrow"><span>01</span> CHAT CHECKOUT · KENYA</p>
+      <h1>From a WhatsApp order to a clear payment handoff.</h1>
+      <p>Let customers confirm what they want in a familiar chat, then send them to a payment provider your business supports.</p>
+      <aside class="demo-notice"><strong>Important:</strong> WhatsApp is not a payment processor in Kenya. This sample demonstrates an order conversation and an M-Pesa handoff; it does not contact WhatsApp, Safaricom, or any payment service.</aside>
+    </section>
+    <section class="demo-layout" aria-label="WhatsApp order and payment simulation">
+      <form class="demo-panel demo-form" id="waOrderForm">
+        <div class="demo-panel-heading"><span class="demo-step">SET UP A SAMPLE ORDER</span><h2>Choose an item</h2></div>
+        <label class="demo-field" for="waProduct">What’s in the basket?
+          <select id="waProduct" name="product">
+            <option value="2400">Market basket — KES 2,400</option>
+            <option value="850">Fresh produce box — KES 850</option>
+            <option value="1200">Household essentials — KES 1,200</option>
+          </select>
+        </label>
+        <label class="demo-field" for="waQuantity">Quantity
+          <input id="waQuantity" name="quantity" type="number" min="1" max="10" value="1" inputmode="numeric">
+        </label>
+        <div class="demo-total"><span>Sample total</span><output id="waTotal" for="waProduct waQuantity">KES 2,400</output></div>
+        <button class="demo-button demo-button-primary" type="submit">Create sample chat <span aria-hidden="true">↗</span></button>
+        <button class="demo-button demo-button-quiet" id="waReset" type="reset">Reset this demo</button>
+        <p class="demo-status" id="waStatus" role="status" aria-live="polite">Adjust the basket, then create a sample order.</p>
+      </form>
+      <section class="demo-panel demo-preview" aria-labelledby="waPreviewTitle">
+        <div class="demo-panel-heading"><span class="demo-step">CUSTOMER VIEW · SAMPLE</span><h2 id="waPreviewTitle">Order conversation</h2></div>
+        <div class="chat-window">
+          <div class="chat-top"><span class="chat-avatar">M</span><span><strong>Market Basket</strong><small>Business account · sample</small></span><span class="chat-safe">DEMO</span></div>
+          <div class="chat-messages">
+            <p class="chat-bubble chat-incoming">Hello! I’d like to place an order.</p>
+            <p class="chat-bubble chat-outgoing" id="waOrderMessage" hidden></p>
+            <p class="chat-bubble chat-incoming" id="waReply" hidden></p>
+          </div>
+          <div class="chat-handoff" id="waHandoff" hidden>
+            <span class="demo-step">NEXT · PAYMENT PROVIDER</span>
+            <p>The customer would continue to your secure M-Pesa checkout. No payment prompt is sent from this demo.</p>
+            <button class="demo-button demo-button-primary" id="waApprove" type="button">Simulate payment confirmation</button>
+          </div>
+          <div class="demo-receipt" id="waReceipt" hidden><span class="receipt-mark" aria-hidden="true">✓</span><div><strong>Sample payment confirmed</strong><small id="waReceiptReference">DEMO RECEIPT</small></div><b>NOT A REAL PAYMENT</b></div>
+        </div>
+        <p class="demo-caption">All order details stay in this browser session.</p>
+      </section>
+    </section>
+    <p class="demo-back-link"><a href="./index.html#demos">← Back to all demos</a><a href="./index.html#brief">Talk with our team ↗</a></p>
+  </main>
+  <script src="./demo.js" defer></script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

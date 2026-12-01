@@ -1,0 +1,20 @@
+{
+  "id": "./index.html",
+  "name": "Jose Tech — Practical digital systems",
+  "short_name": "Jose Tech",
+  "description": "A collaborative studio for apps, payments, automation, and online safety.",
+  "start_url": "./index.html#/home",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#090D0B",
+  "theme_color": "#090D0B",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Explore demo lab", "short_name": "Demo lab", "url": "./index.html#/lab" },
+    { "name": "Build a project brief", "short_name": "Start a brief", "url": "./index.html#/brief" }
+  ]
+}
