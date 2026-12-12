@@ -31,6 +31,10 @@ function lightweightPwa() {
         "./index.html",
         "./manifest.webmanifest",
         "./icon.svg",
+        "./fonts/dm-sans-400.ttf",
+        "./fonts/dm-sans-500.ttf",
+        "./fonts/dm-sans-600.ttf",
+        "./fonts/dm-sans-700.ttf",
         "./auth-config.js",
         ...[...cachedChunks].map(file => `./${file}`),
         ...[...cachedCss].map(file => `./${file}`)
@@ -90,6 +94,7 @@ self.addEventListener("fetch", event => {
 }
 
 export default defineConfig({
+  base: "./",
   plugins: [vue(), lightweightPwa()],
   build: {
     rollupOptions: {

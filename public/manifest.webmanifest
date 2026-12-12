@@ -3,12 +3,12 @@
   "name": "Jose Tech — Practical digital systems",
   "short_name": "Jose Tech",
   "description": "A collaborative studio for apps, payments, automation, and online safety.",
-  "start_url": "./index.html#/home",
+  "start_url": "./#/home",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
-  "background_color": "#090D0B",
-  "theme_color": "#090D0B",
+  "background_color": "#202124",
+  "theme_color": "#202124",
   "categories": ["business", "productivity"],
   "icons": [
     { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }

@@ -87,11 +87,27 @@ const audienceCopy = {
         <div><span class="eyebrow eyebrow-dark">WHAT OUR STUDIO CAN HELP WITH</span><h2>Four ways to make work flow better.</h2></div>
         <a class="text-link text-link-dark" href="#/ai-security">Explore capabilities <span aria-hidden="true">→</span></a>
       </div>
-      <div class="home-capability-grid">
-        <a class="home-capability" href="#/ai-security"><span>01</span><strong>Apps for everyday work</strong><small>Make it easier for people to find you, pay, book, and get things done.</small></a>
-        <a class="home-capability" href="#/ai-security"><span>02</span><strong>Helpful AI & automation</strong><small>Handle repeat questions and admin without losing the human touch.</small></a>
-        <a class="home-capability" href="#/ai-security"><span>03</span><strong>Marketing & steady growth</strong><small>Help the right customers discover and choose your business.</small></a>
-        <a class="home-capability" href="#/ai-security"><span>04</span><strong>Online safety</strong><small>Protect accounts, payments, and the information people trust you with.</small></a>
+      <div class="home-capability-grid home-capability-accordion">
+        <details class="home-capability">
+          <summary><span>01</span><strong>Apps for everyday work</strong><b aria-hidden="true">+</b></summary>
+          <p>Make it easier for people to find you, pay, book, and get things done.</p>
+          <a class="text-link text-link-dark" href="#/ai-security">See app capabilities →</a>
+        </details>
+        <details class="home-capability">
+          <summary><span>02</span><strong>Helpful AI & automation</strong><b aria-hidden="true">+</b></summary>
+          <p>Handle repeat questions and admin without losing the human touch.</p>
+          <a class="text-link text-link-dark" href="#/ai-security">See automation options →</a>
+        </details>
+        <details class="home-capability">
+          <summary><span>03</span><strong>Marketing & steady growth</strong><b aria-hidden="true">+</b></summary>
+          <p>Help the right customers discover and choose your business.</p>
+          <a class="text-link text-link-dark" href="#/ai-security">Explore growth support →</a>
+        </details>
+        <details class="home-capability">
+          <summary><span>04</span><strong>Online safety</strong><b aria-hidden="true">+</b></summary>
+          <p>Protect accounts, payments, and the information people trust you with.</p>
+          <a class="text-link text-link-dark" href="#/ai-security">Review safety services →</a>
+        </details>
       </div>
     </div>
   </section>

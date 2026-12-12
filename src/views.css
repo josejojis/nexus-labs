@@ -1,7 +1,8 @@
 /* Editorial home */
+.mobile-app-nav { display: none; }
 .home-hero-inner { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(265px,.7fr); align-items: center; gap: clamp(30px,7vw,100px); padding-top: clamp(56px,8vw,95px); padding-bottom: 65px; }
 .hero-kicker { display: inline-flex; align-items: center; gap: 8px; color: #A7B7AC; font: 9px var(--mono); letter-spacing: .1em; }
-.signal-dot,.preview-status i,.chat-head i,.telemetry-log i { width: 7px; height: 7px; border-radius: 50%; background: #65D98D; }
+.signal-dot,.preview-status i,.chat-head i,.telemetry-log i { width: 7px; height: 7px; border-radius: 50%; background: #D2E3FC; }
 .home-hero h1 { max-width: 720px; margin: 19px 0 17px; font: 500 clamp(43px,7.1vw,84px)/.93 var(--display); letter-spacing: -.065em; }
 .home-hero h1 em { color: var(--emerald-light); font-weight: 400; }
 .audience-panel { padding: clamp(17px,2.4vw,25px); border: 1px solid rgba(255,255,255,.18); background: rgba(18,28,22,.86); }
@@ -305,7 +306,7 @@
 .service-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .service-choice span { display: block; padding: 8px 10px; border: 1px solid var(--border); color: #566158; background: white; font-size: 9px; }
 .service-choice input:checked + span { border-color: var(--emerald); color: var(--emerald); background: #EEF6EF; }
-.service-choice input:focus-visible + span { outline: 3px solid #5DBB83; outline-offset: 3px; }
+.service-choice input:focus-visible + span { outline: 3px solid #1A73E8; outline-offset: 3px; }
 .brief-fields-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .brief-privacy { margin: 0; color: var(--muted); font-size: 8px; line-height: 1.6; }
 .brief-preview { position: sticky; top: 124px; padding: clamp(15px,2.5vw,22px); color: #E5EDE6; background: var(--obsidian); }
@@ -475,4 +476,67 @@
   .editor-grid .wide { grid-column: auto; }
   .auth-inline-form { align-items: stretch; flex-direction: column; }
   .auth-inline-form input { max-width: unset; }
+}
+
+/* Spacious capability accordions and readable app screens */
+.home-capability-accordion { align-items: stretch; }
+.home-capability-accordion .home-capability {
+  display: block;
+  min-height: 190px;
+  padding: 0;
+  border: 1px solid var(--dark-border);
+}
+.home-capability-accordion .home-capability summary {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 104px;
+  padding: 18px;
+  cursor: pointer;
+  list-style: none;
+}
+.home-capability-accordion .home-capability summary::-webkit-details-marker { display: none; }
+.home-capability-accordion .home-capability summary span { color: var(--emerald-light); font: 11px var(--mono); }
+.home-capability-accordion .home-capability summary strong { align-self: center; font: 500 21px/1.12 var(--display); }
+.home-capability-accordion .home-capability summary b { display:grid; width:30px; height:30px; place-items:center; border:1px solid rgba(255,255,255,.18); border-radius:50%; color:white; font:400 18px/1 sans-serif; transition:.2s; }
+.home-capability-accordion .home-capability[open] summary b { transform:rotate(45deg); background:var(--emerald); }
+.home-capability-accordion .home-capability p { margin: 0 18px 12px 62px; color:#A6B2A9; font-size:14px; line-height:1.65; }
+.home-capability-accordion .home-capability > .text-link { margin: 0 18px 18px 62px; }
+
+.work-index-intro,.intro-copy,.package-card > p,.brief-privacy,.workspace-info,
+.stage-story p,.stage-stack p,.demo-notice,.chat-bubble,.workflow-result,
+.safety-output p,.ticket-panel p,.responsive-table td,.helper-copy { font-size:14px; }
+.work-index-name strong,.stage-story strong,.followup-step strong,
+.rent-record strong,.workflow-timeline article > strong,.package-card h3 { font-size:16px; }
+.demo-card label,.editor-grid label,.user-editor label,.brief-form > label,
+.field-label,.service-fieldset legend,.auth-form label { font-size:13px; }
+.demo-card input,.demo-card select,.demo-card textarea,.brief-form input,
+.brief-form textarea,.brief-form select,.auth-form input,.workspace-role-box select,
+.table-filters input,.table-filters select { min-height:44px; font-size:14px; }
+.stage-tabs button,.rail-choices button,.slot-grid button,.quick-questions button,
+.workflow-stage-buttons button,.table-action,.copy-button { min-height:42px; font-size:12px; }
+.chat-bubble { max-width:94%; }
+.demo-notice { padding:14px 16px; }
+.demo-card { gap:12px; }
+.package-card > p { line-height:1.7; }
+.responsive-table td small { font-size:11px; }
+.responsive-table th { font-size:10px; }
+.brief-preview pre { font-size:12px; }
+
+@media (max-width:520px) {
+  .home-capability-accordion { grid-template-columns:1fr; }
+  .home-capability-accordion .home-capability { min-height:0; }
+  .home-capability-accordion .home-capability summary { min-height:92px; }
+  .home-capability-accordion .home-capability summary strong { font-size:20px; }
+  .home-capability-accordion .home-capability p,
+  .home-capability-accordion .home-capability > .text-link { margin-left:62px; }
+  .work-index-intro,.intro-copy,.package-card > p,.brief-privacy,.workspace-info,
+  .stage-story p,.stage-stack p,.demo-notice,.chat-bubble,.workflow-result,
+  .safety-output p,.ticket-panel p,.responsive-table td { font-size:15px; }
+  .stage-tabs { overflow-x:auto; }
+  .demo-workspace { gap:22px; }
+  .lab-nav button strong { font-size:11px; }
+  .lab-nav button { min-height:56px; }
+  .brief-preview { top:88px; }
 }

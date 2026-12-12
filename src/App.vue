@@ -123,5 +123,12 @@ onUnmounted(() => {
       </div>
       <div class="footer-bottom"><span>© {{ new Date().getFullYear() }} JOSE TECH COLLECTIVE</span><span>PROTOTYPE FLOWS ARE MARKED · NO PAYMENT DATA IS COLLECTED</span></div>
     </footer>
+
+    <nav class="mobile-app-nav" aria-label="Mobile navigation">
+      <a href="#/home" :aria-current="isActive('home') ? 'page' : undefined"><span aria-hidden="true">⌂</span><small>Home</small></a>
+      <a href="#/work" :aria-current="isActive('work') ? 'page' : undefined"><span aria-hidden="true">▦</span><small>Work</small></a>
+      <a href="#/lab" :aria-current="isActive('lab') ? 'page' : undefined"><span aria-hidden="true">◇</span><small>Lab</small></a>
+      <a href="#/brief" :aria-current="isActive('brief') ? 'page' : undefined"><span aria-hidden="true">＋</span><small>Brief</small></a>
+    </nav>
   </div>
 </template>
